@@ -6,7 +6,7 @@ class Team(CommonFields):
     __tablename__ = "teams"
 
     name = Column(String, unique=True, index=True, nullable=False)
-    logo = Column(String, nullable=True)
-    tournament_id = Column(Integer, ForeignKey("tournaments.id"))
+    logo_url = Column(String, nullable=True)
+    tournament_id = Column(Integer, ForeignKey("tournaments.id"), nullable=False)
 
     players = relationship("Player", back_populates="team")

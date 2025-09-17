@@ -14,4 +14,5 @@ class Innings(CommonFields):
     overs = Column(Integer, default=0)
     extras = Column(Integer, default=0)
 
-    balls = relationship("BallEvent", backref="innings")
+    match = relationship("Match", back_populates="innings")
+    balls = relationship("BallEvent", back_populates="innings")

@@ -10,6 +10,7 @@ class Match(CommonFields):
     team2_id = Column(Integer, ForeignKey("teams.id"), nullable=False)
     venue = Column(String, nullable=True)
     start_time = Column(DateTime, nullable=True)
-    status = Column(String, default="scheduled")  # scheduled, live, completed
+    status = Column(String, default="scheduled")
 
-    innings = relationship("Innings", backref="match")
+    # Use string reference and back_populates
+    innings = relationship("Innings", back_populates="match")
