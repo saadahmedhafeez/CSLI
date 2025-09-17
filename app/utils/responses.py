@@ -20,12 +20,15 @@ def success_message(msg: str):
     return JSONResponse(content=resp, status_code=status.HTTP_200_OK)
 
 
+
 def success(data):
-    resp = base_response()
-    resp["status"] = 200
-    resp["system_status"] = status.HTTP_200_OK
-    resp["data"] = data
-    resp["message"] = "Success"
+    resp = {
+        "status": 200,
+        "system_status": status.HTTP_200_OK,
+        "data": data,
+        "message": "Success",
+        "system_error_message": ""
+    }
     return JSONResponse(content=resp, status_code=status.HTTP_200_OK)
 
 
